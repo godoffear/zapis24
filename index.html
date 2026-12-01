@@ -45,7 +45,10 @@ h1 em,h2 em{font-style:italic;color:var(--wine);font-weight:500}
 .sub{font-size:19px;color:var(--ink2);max-width:640px;margin-top:20px}
 .head-c{text-align:center}.head-c h2,.head-c .sub{margin-left:auto;margin-right:auto}
 /* reveal */
-.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:1;transform:none}
+.js-reveal .rv:not(.in){opacity:0;transform:translateY(34px)}
+.js-reveal .hero .rv{opacity:1;transform:none}
+.js-reveal .rv{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
 /* hero */
@@ -272,7 +275,72 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 2p
 footer{font-size:14.5px}
 :focus-visible{outline:3px solid #c23c78;outline-offset:3px;border-radius:6px}
 .hero .trust,.trust{font-size:15px}
-</style>
+
+/* Persistent deep wine-black theme */
+:root{color-scheme:light;--theme-bg:#fbf5ef;--theme-fg:#2a1722}
+:root[data-theme=dark]{color-scheme:dark;--theme-bg:#0b070c;--theme-fg:#f8eef1}
+.theme-toggle{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid #956074;border-radius:50%;background:#39212e;color:#ffe4ba;cursor:pointer}
+.theme-toggle svg{width:21px;height:21px}
+.theme-toggle:focus-visible{outline:3px solid #f5bcce;outline-offset:3px}
+:root[data-theme=dark] body{color:#f8eef1;background:#0b070c}
+:root[data-theme=dark] header.s{background:rgba(11,7,12,.88);box-shadow:0 1px 0 #553245}
+:root[data-theme=dark] .logo i,:root[data-theme=dark] .nav ul a:hover,:root[data-theme=dark] h1 em,:root[data-theme=dark] h2 em{color:#f2a9c5}
+:root[data-theme=dark] .nav ul,:root[data-theme=dark] .lead,:root[data-theme=dark] .sub,:root[data-theme=dark] .facts,:root[data-theme=dark] .fc p,:root[data-theme=dark] .cc p,:root[data-theme=dark] .fine{color:#d8c3cd}
+:root[data-theme=dark] .eyebrow{background:#39212e;color:#f2a9c5}
+:root[data-theme=dark] .phone{background:#170c14;box-shadow:0 40px 80px -30px #000,0 0 0 2px #553245 inset}
+:root[data-theme=dark] .scr,:root[data-theme=dark] .tgh,:root[data-theme=dark] .chips{background:#170c14;color:#f8eef1;border-color:#553245}
+:root[data-theme=dark] .m:not(.u):not(.card),:root[data-theme=dark] .badge-float{background:#281421;color:#f8eef1}
+:root[data-theme=dark] .m.card{background:#20382d;color:#f2fff6}
+:root[data-theme=dark] .m.card .t,:root[data-theme=dark] .m.card dt{color:#b8f0d3}
+:root[data-theme=dark] .chip{background:#492235;color:#ffe5ed}
+:root[data-theme=dark] .pain,:root[data-theme=dark] .rep-i,:root[data-theme=dark] .vs-bad,:root[data-theme=dark] .nb.n{background:#24151f;color:#f8eef1}
+:root[data-theme=dark] .pain p,:root[data-theme=dark] .rep-i p,:root[data-theme=dark] .rep-i .k{color:#d8c3cd}
+:root[data-theme=dark] .rep,:root[data-theme=dark] .lc,:root[data-theme=dark] .cmp td,:root[data-theme=dark] .plan:not(.hit),:root[data-theme=dark] .pbox,:root[data-theme=dark] details,:root[data-theme=dark] .fc,:root[data-theme=dark] .cc,:root[data-theme=dark] .toc a,:root[data-theme=dark] .vs-foot{background:#190f17;color:#f8eef1;border-color:#553245}
+:root[data-theme=dark] .cmp td:last-child,:root[data-theme=dark] .rep-i:nth-child(2),:root[data-theme=dark] .pbox.trial,:root[data-theme=dark] .vs-good,:root[data-theme=dark] .nb.y,:root[data-theme=dark] .cc .st.ok{background:#20382d;color:#e4f8eb}
+:root[data-theme=dark] .cmp td:nth-child(2),:root[data-theme=dark] .rep-note,:root[data-theme=dark] .plan .for,:root[data-theme=dark] .amt .u,:root[data-theme=dark] .bill,:root[data-theme=dark] .pbox p,:root[data-theme=dark] details p,:root[data-theme=dark] footer,:root[data-theme=dark] .vs-h small,:root[data-theme=dark] .vs-foot span{color:#d8c3cd}
+:root[data-theme=dark] .seg{background:#24151f}:root[data-theme=dark] .seg button{color:#ead8df}:root[data-theme=dark] .seg button[aria-pressed=true]{background:#492235;color:#ffe5ed}
+:root[data-theme=dark] .vs-bad .tl,:root[data-theme=dark] .vs-good .tl{background:#190f17}
+:root[data-theme=dark] .tl span,:root[data-theme=dark] .tl li.client span{background:#281421;color:#f8eef1}
+:root[data-theme=dark] .vs-good .tl li.wait span{color:#b8f0d3;border-color:#47755f}
+:root[data-theme=dark] .vs-bad .vs-h b{color:#ead8df}:root[data-theme=dark] .vs-bad .vs-end{background:#39212e;color:#f3c3ca}:root[data-theme=dark] .vs-good .vs-end{background:#25513e;color:#d9f3e4}
+:root[data-theme=dark] .vs-foot div+div{border-color:#553245}:root[data-theme=dark] .nb.y h3{color:#d9f3e4}:root[data-theme=dark] .nb.n h3{color:#f3c3ca}
+:root[data-theme=dark] .btn.o{color:#f2a9c5;box-shadow:inset 0 0 0 2px #b65b7e}:root[data-theme=dark] .btn.o:hover,:root[data-theme=dark] .toc a:hover{background:#852d52;color:#fff}
+:root[data-theme=dark] footer a:hover{color:#f2a9c5}:root[data-theme=dark] .fc.soon{background:transparent}:root[data-theme=dark] .cmpt tr{background:#190f17}:root[data-theme=dark] .cmpt td.us{background:#20382d;color:#e4f8eb}:root[data-theme=dark] :focus-visible{outline-color:#f5bcce}
+:root[data-theme=dark] fieldset{background:#190f17;border-color:#553245}:root[data-theme=dark] .intro,:root[data-theme=dark] .h,:root[data-theme=dark] .consent,:root[data-theme=dark] .done p{color:#d8c3cd}
+:root[data-theme=dark] input[type=text],:root[data-theme=dark] input[type=tel],:root[data-theme=dark] input[type=email],:root[data-theme=dark] textarea,:root[data-theme=dark] select,:root[data-theme=dark] .opts label,:root[data-theme=dark] input[type=file]{background:#24151f;color:#f8eef1;border-color:#684455}
+:root[data-theme=dark] .opts label:has(input:checked){background:#492235;border-color:#d77c9e}:root[data-theme=dark] .msg.err{background:#492235;color:#ffd9df}:root[data-theme=dark] .note{background:#24151f;color:#ead8df}:root[data-theme=dark] .meta{color:#d3b6c5}
+:root[data-theme=dark] th{background:#24151f}:root[data-theme=dark] td,:root[data-theme=dark] th{border-color:#553245}:root[data-theme=dark] .draft{background:#39212e;color:#ffe5ed}
+
+
+/* Refined type and crisp interactive chip states */
+:root[data-theme=dark] body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.005em}
+:root[data-theme=dark] :is(.chip,.chips button,.seg button,.toc a,.badge,.tag,.lbl,.opts label){border:1px solid #795166}
+:root[data-theme=dark] :is(.chip,.chips button,.seg button,.toc a,.badge,.tag,.lbl,.opts label){font-weight:600}
+:root[data-theme=dark] :is(.chips button,.seg button,.toc a,.opts label):focus-visible{outline:3px solid #f5bcce;outline-offset:3px}
+:root[data-theme=dark] :is(.chips button[aria-pressed="true"],.seg button[aria-pressed="true"],.opts label:has(input:checked)){background:#71314f;color:#fff1f5;border-color:#f2a9c5;box-shadow:0 0 0 1px #f2a9c5}
+:root[data-theme=dark] :is(.chip,.badge,.tag,.lbl){background:#321a29;color:#ffebf2}
+/* Preview: preserve the existing palette and restore the hero gradients. */
+.hero{background:radial-gradient(ellipse at 9% 22%,rgba(226,139,172,.31),transparent 44%),radial-gradient(ellipse at 88% 18%,rgba(182,140,221,.40),transparent 42%),radial-gradient(ellipse at 65% 94%,rgba(251,170,130,.29),transparent 44%),var(--paper)}
+.hero .blob{opacity:.35;filter:blur(70px)}
+.hero h1{max-width:11ch;text-wrap:balance}
+.hero .lead{max-width:51ch;color:var(--ink);font-weight:500}
+.hero .eyebrow{background:var(--paper);border:1px solid var(--line);color:var(--wine-d)}
+:root[data-theme=dark] .hero .blob{opacity:.08}
+:root[data-theme=dark] .hero .lead{color:#f2e5eb}
+:root[data-theme=dark] .hero .eyebrow{background:#24151f;color:#f5bcce;border-color:#795166}
+@media(max-width:640px){
+ .hero{min-height:auto;padding:108px 0 72px;align-items:flex-start}
+ .hero .grid{gap:48px;text-align:left}
+ .hero h1{font-size:clamp(40px,10.2vw,52px);line-height:1.08;max-width:12ch}
+ .hero .lead{font-size:17px;line-height:1.6;margin-top:18px;margin-left:0;margin-right:0}
+ .hero .eyebrow{margin-bottom:18px;font-size:11px;letter-spacing:.04em}
+ .hero .cta{margin-top:26px;gap:10px}
+ .hero .facts{margin-top:24px;justify-content:flex-start;gap:6px 16px;font-size:13px}
+ .hero .blob{display:none}
+ .nav>a.btn{display:none}
+ .nav{justify-content:space-between}
+}
+@media(max-width:600px){.theme-toggle{width:44px;height:44px;min-width:44px}.nav{gap:10px}.nav .btn{padding-inline:12px}}</style>
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Запись24"><meta property="og:title" content="Запись24 — ваши клиенты больше не теряются"><meta property="og:description" content="Помощник администратора в Telegram, VK и MAX для салонов красоты: отвечает клиентам 24/7, напоминает о визите, собирает отзывы и зовёт вернуться. Работает с YCLIENTS и DIKIDI. 14 дней бесплатно."><meta property="og:url" content="https://zapis24bot.ru/"><meta property="og:image" content="https://zapis24bot.ru/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://zapis24bot.ru/"><style id="night-fixes">
 header .btn,.nav .btn,header a.btn{min-height:44px}
 .hero .trust span,.trust span,.trust li{font-size:15px}
@@ -281,13 +349,20 @@ header .btn,.nav .btn,header a.btn{min-height:44px}
 .chip,.qa button,.chips button{min-height:44px}
 .badge,.tag,.lbl,.kicker{font-size:12.5px}
 </style>
-</head>
+<style>@media(max-width:600px){.hero .grid{gap:34px}.hero .phone{max-width:100%}}@media(max-width:360px){header .nav{gap:7px}.nav .btn.s{padding-inline:9px}.nav .theme-toggle{flex:none}}.hero{background:radial-gradient(ellipse at 83% 30%,rgba(174,112,226,.57),transparent 42%),radial-gradient(ellipse at 68% 89%,rgba(251,151,108,.43),transparent 44%)}.hero .blob{opacity:.15}</style><style id="preview-colors-v2">
+:root[data-theme=dark] .hero{background:radial-gradient(ellipse at 83% 30%,rgba(161,82,199,.58),transparent 45%),radial-gradient(ellipse at 68% 89%,rgba(207,71,134,.43),transparent 46%)}
+:root[data-theme=dark] .hero :is(.demo-note,.tgh small){color:#dac0ce}
+:root[data-theme=dark] .hero .m .t{color:#dfc4d2}
+:root[data-theme=dark] .hero .m.card .t{color:#b8f0d3}
+@media(max-width:390px){.rep-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rep-i{padding:18px 10px}.rep-i .k{font-size:10px;letter-spacing:.04em;overflow-wrap:anywhere}.seg button{padding-inline:10px}}
+@media(max-width:350px){header .wrap.nav{padding-inline:12px;gap:6px}header .nav .btn.s{font-size:12px;padding-inline:8px}.hero .phone{min-width:0;width:100%}.hero .grid>div{min-width:0}}
+</style></head>
 <body>
 <header id="hd"><div class="wrap nav">
   <a class="logo" href="#top">Запись<i>24</i></a>
-  <ul><li><a href="#how">Как работает</a></li><li><a href="#price">Тарифы</a></li><li><a href="#faq">Вопросы</a></li><li><a href="features.html">Что умеет бот</a></li></ul>
+  <ul><li><a href="#how">Как работает</a></li><li><a href="#price">Тарифы</a></li><li><a href="#faq">Вопросы</a></li><li><a href="features.html">Что умеет бот</a></li></ul>
   <a class="btn s" href="https://t.me/zapis24demo_bot" target="_blank" rel="noopener">Демо в Telegram</a>
-</div></header>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" title="Включить тёмную тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 16.1A8.5 8.5 0 0 1 7.9 3.8 8.5 8.5 0 1 0 20.2 16.1Z"/></svg></button></div></header>
 
 <main id="top">
 <section class="hero">
@@ -296,21 +371,21 @@ header .btn,.nav .btn,header a.btn{min-height:44px}
   <div class="blob" style="width:300px;height:300px;background:var(--lilac);top:10%;right:-80px;animation-delay:-9s"></div>
   <div class="wrap"><div class="grid">
     <div>
-      <span class="eyebrow rv">Для салонов красоты и студий</span>
-      <h1 class="rv d1">Клиенты больше <em>не теряются</em></h1>
-      <p class="lead rv d2">Помощник администратора в Telegram, ВКонтакте и MAX. Отвечает за секунды днём и ночью, напоминает о визите, узнаёт, всё ли понравилось, и зовёт вернуться, когда пора. Работает вместе с вашим YCLIENTS или DIKIDI.</p>
-      <div class="cta rv d3"><a class="btn" href="https://t.me/zapis24demo_bot" target="_blank" rel="noopener">Попробовать в Telegram →</a><a class="btn o" href="features.html">Что умеет бот</a></div>
+      <span class="eyebrow rv">Для бизнеса, который работает по записи</span>
+      <h1 class="rv d1">Запись клиентов <em>24/7</em></h1>
+      <p class="lead rv d2">Онлайн-администратор отвечает на вопросы, принимает заявки и напоминает о визите. Клиент пишет в Telegram, ВКонтакте, MAX или чате на сайте.</p>
+      <div class="cta rv d3"><a class="btn" href="https://t.me/zapis24demo_bot" target="_blank" rel="noopener">Попробовать в Telegram →</a><a class="btn o" href="features.html">Что умеет бот</a></div>
       <ul class="facts rv d3"><li>14 дней бесплатно</li><li>Настроим за 2–3 дня</li><li>Без договора на год</li></ul>
     </div>
     <div class="rv d2" style="position:relative">
-      <div class="badge-float" style="top:-6px;left:-18px">ответ за 5 секунд</div>
+      <div class="badge-float" style="top:-6px;left:-18px">ответ клиенту</div>
       <div class="badge-float" style="bottom:110px;right:-26px;animation-delay:-3s">новая заявка</div>
       <div class="phone" aria-label="Интерактивная демонстрация переписки с ботом"><div class="scr">
-        <div class="tgh"><div class="ava">Л</div><div><b>Nail Studio «Лаванда»</b><small>● онлайн</small></div></div>
+        <div class="tgh"><div class="ava">З</div><div><b>Демо «Запись24»</b><small>● онлайн</small></div></div>
         <div class="chat" id="chat" aria-live="polite"></div>
         <div class="chips" id="chips"></div>
       </div></div>
-      <p class="demo-note">Нажмите на вопрос — бот ответит. Это демонстрация, настоящий бот — в Telegram, ВКонтакте или MAX.</p>
+      <p class="demo-note">Выберите вопрос, чтобы увидеть пример ответа.</p>
     </div>
   </div></div>
 </section>
@@ -503,6 +578,7 @@ header .btn,.nav .btn,header a.btn{min-height:44px}
 (function(){
   /* ---------- reveal on scroll ---------- */
   var rvs=document.querySelectorAll('.rv');
+  document.documentElement.classList.add('js-reveal');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
     rvs.forEach(function(el){io.observe(el)});
@@ -539,12 +615,12 @@ header .btn,.nav .btn,header a.btn{min-height:44px}
   var chat=document.getElementById('chat'),chips=document.getElementById('chips');
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var SCEN=[
-    {q:'Сколько стоит маникюр с покрытием?',a:'Маникюр с гель-лаком — 2 200 ₽, с укреплением — 2 600 ₽. Для новых гостей скидка 15%. Подобрать время?'},
-    {q:'Есть окно в субботу после трёх?',a:'В субботу в 15:00 у Марии есть окно. Записать вас? Подскажите, пожалуйста, имя и телефон.'},
-    {q:'Где вы находитесь?',a:'Мы на ул. Карла Маркса, 25. Парковка во дворе бесплатная. Работаем ежедневно с 10:00 до 20:00.'},
-    {q:'Можно ли с ребёнком?',a:'Конечно! Просто предупредите заранее, чтобы мы подобрали удобное время. Детям у нас всегда рады.'}
-  ];
-  var used={},busy=false,auto=true,cycle=0;
+ {q:'Сколько стоит консультация?',a:'Консультация длится 45 минут и стоит 1 500 ₽. Подобрать время?'},
+ {q:'Есть время в субботу?',a:'В субботу в 15:00 есть свободное время. Чтобы оставить заявку, укажите, пожалуйста, имя и телефон.'},
+ {q:'Где вы находитесь?',a:'Мы на ул. Карла Маркса, 25. Работаем ежедневно с 10:00 до 20:00.'},
+ {q:'Как перенести визит?',a:'Напишите, на какое время вы записаны и когда вам удобно прийти. Передам запрос администратору.'}
+ ];
+ var used={},busy=false,auto=true,cycle=0;
   function add(cls,html){var d=document.createElement('div');d.className='m '+(cls||'');d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
   function typing(){return add('','<span class="typing"><i></i><i></i><i></i></span>')}
   function wait(ms){return new Promise(function(r){setTimeout(r,reduce?0:ms)})}
@@ -563,7 +639,7 @@ header .btn,.nav .btn,header a.btn{min-height:44px}
     if(busy)return;busy=true;used[i]=1;chips.querySelectorAll('.chip').forEach(function(c){c.disabled=true});
     add('u',SCEN[i].q);await wait(500);var t=typing();await wait(1100);t.remove();add('',SCEN[i].a);
     if(i===1){await wait(700);var t2=typing();await wait(900);t2.remove();
-      add('card','<div class="t">Новая заявка · администратору</div><dl><dt>Услуга</dt><dd>Маникюр + гель-лак</dd><dt>Мастер</dt><dd>Мария</dd><dt>Время</dt><dd>Суббота, 15:00</dd></dl>')}
+      add('card','<div class="t">Новая заявка · администратору</div><dl><dt>Услуга</dt><dd>Консультация</dd><dt>Статус</dt><dd>Ожидает подтверждения</dd><dt>Время</dt><dd>Суббота, 15:00</dd></dl>')}
     busy=false;renderChips();
   }
   async function resetDemo(){chat.innerHTML='';used={};chips.innerHTML='';}
@@ -571,17 +647,19 @@ header .btn,.nav .btn,header a.btn{min-height:44px}
     if(!auto||busy)return;
     await resetDemo();busy=true;
     add('u',SCEN[i].q);await wait(650);var t=typing();await wait(1250);t.remove();add('',SCEN[i].a);
-    if(i===1){await wait(850);var t2=typing();await wait(950);t2.remove();add('card','<div class="t">Новая заявка · администратору</div><dl><dt>Услуга</dt><dd>Маникюр + гель-лак</dd><dt>Мастер</dt><dd>Мария</dd><dt>Время</dt><dd>Суббота, 15:00</dd></dl>')}
+    if(i===1){await wait(850);var t2=typing();await wait(950);t2.remove();add('card','<div class="t">Новая заявка · администратору</div><dl><dt>Услуга</dt><dd>Консультация</dd><dt>Статус</dt><dd>Ожидает подтверждения</dd><dt>Время</dt><dd>Суббота, 15:00</dd></dl>')}
     busy=false;renderChips();
     await wait(i===1?5200:4300);
     if(auto){cycle=(cycle+1)%SCEN.length;playAuto(cycle)}
   }
   (async function intro(){
     await wait(900);add('u','Здравствуйте! Вы работаете по вечерам?');await wait(500);var t=typing();await wait(1100);t.remove();
-    add('','Добрый вечер! Да, я отвечаю круглосуточно. Чем помочь — цены, запись, адрес?');renderChips();await wait(5000);if(auto)playAuto(0);
+    add('','Добрый вечер! Да, я отвечаю круглосуточно. Чем помочь — цены, запись, адрес?');renderChips();await wait(5000);
   })();
 })();
 </script>
-<script src="report.js" defer></script>
+
+<script>(function(){var root=document.documentElement,key="zapis24-theme";function apply(mode){var dark=mode==="dark";root.setAttribute("data-theme",dark?"dark":"light");var meta=document.querySelector("meta[name=theme-color]");if(meta)meta.content=dark?"#0b070c":"#fbf5ef";document.querySelectorAll("[data-theme-toggle]").forEach(function(b){b.setAttribute("aria-label",dark?"Включить светлую тему":"Включить тёмную тему");b.title=b.getAttribute("aria-label");b.innerHTML=dark?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 16.1A8.5 8.5 0 0 1 7.9 3.8 8.5 8.5 0 1 0 20.2 16.1Z"/></svg>'})}var saved;try{saved=localStorage.getItem(key)}catch(e){}apply(saved==="dark"?"dark":"light");document.addEventListener("click",function(e){var b=e.target.closest("[data-theme-toggle]");if(!b)return;var next=root.getAttribute("data-theme")==="dark"?"light":"dark";apply(next);try{localStorage.setItem(key,next)}catch(e){}})})();</script>
+
 </body>
 </html>
